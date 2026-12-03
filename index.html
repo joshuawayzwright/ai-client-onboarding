@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AI Client Onboarding Builder</title>
+<meta name="description" content="Free client onboarding builder for Australian sole traders. A dated welcome message, your onboarding checklist, a calendar file and a ready-to-paste AI prompt. Runs in your browser.">
+<link rel="canonical" href="https://joshuawayzwright.github.io/ai-client-onboarding/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Client Onboarding Builder">
+<meta property="og:description" content="Free client onboarding builder for Australian sole traders. A dated welcome message, your onboarding checklist, a calendar file and a ready-to-paste AI prompt. Runs in your browser.">
+<meta property="og:url" content="https://joshuawayzwright.github.io/ai-client-onboarding/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+<header class="site"><div class="wrap">
+  <h1>AI Client <span>Onboarding</span> Builder</h1>
+  <p>Turn a new client's "yes" into a clear welcome message and a dated checklist. Everything stays in your browser.</p>
+</div></header>
+
+<main id="main" class="wrap">
+  <div class="grid">
+    <form class="card" id="onboard-form" novalidate>
+      <h2>Start from</h2>
+      <label for="preset">Type of service <span class="hint">Fills in the lists below. You can edit everything.</span></label>
+      <div class="row preset-row">
+        <select id="preset"></select>
+        <button type="button" id="apply-preset">Use this</button>
+      </div>
+
+      <h2 class="spaced">Your business</h2>
+      <div class="row two">
+        <div><label for="businessName">Business name</label><input id="businessName" autocomplete="organization"></div>
+        <div><label for="ownerName">Your name</label><input id="ownerName" autocomplete="name"></div>
+      </div>
+      <label for="contactLine">Contact line <span class="hint">Phone, email or website</span></label>
+      <input id="contactLine">
+
+      <h2 class="spaced">The client</h2>
+      <div class="row two">
+        <div><label for="clientName">Client name</label><input id="clientName"></div>
+        <div><label for="serviceName">Service or job</label><input id="serviceName" placeholder="e.g. Fortnightly house clean"></div>
+      </div>
+      <div class="row two">
+        <div><label for="startDate">Start date (day 0)</label><input id="startDate" type="date"></div>
+        <div><label for="needsBy">Client items due by <span class="hint">Optional</span></label><input id="needsBy" type="date"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="businessDaysOnly"> Business days only (skip weekends)</label>
+
+      <h3>Timeline <span class="hint">Day 0 is the start date. Public holidays aren't skipped.</span></h3>
+      <div id="milestones"></div>
+      <button type="button" id="add-milestone">+ Add a milestone</button>
+
+      <h3>From the client</h3>
+      <label for="needs">What you need from them <span class="hint">One per line</span></label>
+      <textarea id="needs"></textarea>
+      <label for="access">Access you'll need <span class="hint">One per line. Ask to be added as a user, never for passwords.</span></label>
+      <textarea id="access"></textarea>
+
+      <h3>Communication and payment</h3>
+      <div class="row two">
+        <div><label for="channel">Best way to reach you</label><input id="channel" placeholder="e.g. Text 0400 000 000"></div>
+        <div><label for="responseTime">You usually reply</label><input id="responseTime" placeholder="e.g. within 1 business day"></div>
+      </div>
+      <label for="businessHours">Your hours</label>
+      <input id="businessHours" placeholder="e.g. Mon to Fri, 8am to 5pm">
+      <label for="paymentNote">Payment note <span class="hint">Optional. Copied word for word.</span></label>
+      <input id="paymentNote" placeholder="e.g. 30% deposit invoice is attached. Balance due 7 days after completion.">
+    </form>
+
+    <section class="card" aria-labelledby="out-title">
+      <h2 id="out-title">Your onboarding pack</h2>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="s-count">0</b><span>Milestones</span></div>
+        <div class="stat"><b id="s-first">–</b><span>First</span></div>
+        <div class="stat"><b id="s-last">–</b><span>Last</span></div>
+      </div>
+      <p class="error" id="errors" role="alert"></p>
+      <p class="warning" id="warnings" role="status"></p>
+      <div class="tabs no-print" role="tablist" aria-label="Output">
+        <button type="button" role="tab" id="tab-welcome" aria-controls="output" aria-selected="true">Welcome message</button>
+        <button type="button" role="tab" id="tab-checklist" aria-controls="output" aria-selected="false" tabindex="-1">Your checklist</button>
+      </div>
+      <pre class="output" id="output" role="tabpanel" tabindex="0" aria-labelledby="tab-welcome"></pre>
+      <div class="buttons no-print">
+        <button class="primary" type="button" id="copy">Copy</button>
+        <button type="button" id="download">Download .txt</button>
+        <button type="button" id="download-ics">Add to calendar (.ics)</button>
+        <button type="button" id="print">Print / save PDF</button>
+        <button type="button" id="copy-ai">Copy AI polish prompt</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <p class="hint no-print">The calendar file adds each milestone as an all-day event. The AI prompt asks an assistant (ChatGPT, Claude, Gemini) to tidy your wording without changing dates or payment terms. This app doesn't call any AI itself.</p>
+      <aside class="cta no-print" aria-label="Next step">
+        <p><strong>Next step:</strong> Turn your onboarding into a written process you can repeat for every client.</p>
+        <a class="cta-link" href="https://thesoloserviceprovider.com.au/shop/solo-sop-builder.html?utm_source=ai-client-onboarding&amp;utm_medium=referral&amp;utm_campaign=free-tools">See SOLO SOP Builder →</a>
+      </aside>
+    </section>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  Free tool by <a href="https://thesoloserviceprovider.com.au/">The Solo Service Provider</a>. A planning aid, not legal advice. Only collect the client details you need, and store them securely.
+  · <a href="https://github.com/joshuawayzwright/ai-client-onboarding">Source</a>
+  <br>More free tools: <a href="https://joshuawayzwright.github.io/ai-quote-builder/">AI Quote Builder</a> · <a href="https://joshuawayzwright.github.io/ai-service-pricing/">AI Service Pricing Planner</a> · <a href="https://joshuawayzwright.github.io/ai-follow-up-planner/">AI Follow-Up Planner</a>
+</div></footer>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
